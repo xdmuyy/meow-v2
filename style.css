@@ -1,0 +1,77 @@
+/* 全局設定 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #0b0c10; /* 深色沉穩背景 */
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    
+    /* 拒絕手機瀏覽器預設的雙點擊放大與橡皮筋滾動，確保純潔的觸控體驗 */
+    touch-action: none;
+}
+
+/* 遊戲主容器 */
+#game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    
+    /* 取消原本定死的寬度裝飾，改為全景填滿並自動置中 */
+    width: 100vw;
+    height: 100vh;
+    padding: 10px;
+}
+
+/* 遊戲畫布 (針對手機 RWD 偵測的關鍵邏輯) */
+canvas {
+    background-color: #050508; /* 深邃純黑的畫布背景，突顯霓虹效果 */
+    border: 2px solid rgba(0, 243, 255, 0.2);
+    border-radius: 12px;
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 243, 255, 0.1);
+    
+    /* 這裡負責動態偵測視窗大小並自動縮放！ */
+    max-width: 100%;
+    /* 預留約 15% 的高度給底部的「重新開始」按鈕與上下邊距，確保不會被裁切 */
+    max-height: 85vh; 
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    /* 鎖死 500x700 的比例，讓遊戲邏輯層面的 CX 250 / CY 500 座位永遠絕對正確 */
+    aspect-ratio: 5 / 7;
+}
+
+/* 重新開始按鈕 */
+#reset-btn {
+    padding: 10px 30px;
+    background: linear-gradient(135deg, #00f3ff 0%, #39ff14 100%);
+    border: none;
+    border-radius: 8px;
+    color: #000;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    outline: none;
+    width: 100%;
+    margin-top: 5px;
+}
+
+#reset-btn:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 20px rgba(57, 255, 20, 0.5);
+}
+
+#reset-btn:active {
+    transform: scale(0.97);
+}
